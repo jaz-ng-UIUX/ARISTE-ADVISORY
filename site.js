@@ -1,3 +1,16 @@
+/*
+  SITE.JS: the small bits of behaviour shared by every page.
+  Lines starting with // and text between slash-star and star-slash are notes only.
+  What this file does, in order:
+    1. Header shadow when you scroll
+    2. Mobile "Menu" button and the About/Services drop-downs
+    3. Sections fading in as you scroll
+    4. Footer year updates itself
+    5. Services page: opens the right service when you arrive from a menu link
+    6. Contact form: sends the enquiry and shows the thank-you message
+    7. Insights page: the filter buttons
+  You should rarely need to edit this file to change words or photos. Those live in the .html files.
+*/
 (function () {
   document.documentElement.classList.add('js');
 
@@ -13,7 +26,8 @@
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    // Mobile menu
+    // Mobile menu: the "Menu" button opens and closes the link list on phones.
+    // Tapping a link or pressing Escape closes it again.
     function closeMenu() {
       if (nav) nav.classList.remove('open');
       if (toggle) toggle.setAttribute('aria-expanded', 'false');
@@ -38,7 +52,8 @@
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
 
-    // Reveal content as it scrolls into view
+    // Reveal content as it scrolls into view. Anything marked data-reveal in the HTML fades in;
+    // items inside data-stagger fade in one after another.
     var targets = document.querySelectorAll('[data-reveal], .timeline');
     targets.forEach(function (el) { el.classList.add('reveal'); });
     document.querySelectorAll('[data-stagger]').forEach(function (wrap) {
@@ -62,7 +77,7 @@
       all.forEach(function (el) { el.classList.add('in'); });
     }
 
-    // Year in footer
+    // Year in footer: fills in the current year, so the copyright line never goes out of date.
     document.querySelectorAll('.year').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
   });
@@ -79,6 +94,10 @@
 })();
 
 // Enquiry form: send to Web3Forms and show the thank-you panel in place
+// The form itself is in contact.html (id="enquiry-form"). When someone presses Send, this code
+// sends their details to Web3Forms, a free service that emails them to the address set up in
+// your Web3Forms account (linked by the access_key in contact.html). If it works, the
+// "Thank you" panel shows; if not, an error message shows. A hidden "botcheck" box catches spam bots.
 (function () {
   var form = document.getElementById('enquiry-form'); if (!form) return;
   var ok = document.getElementById('form-success'), err = document.getElementById('form-error');
@@ -105,7 +124,7 @@
   var again = document.getElementById('form-again');
   if (again) again.addEventListener('click', function () { ok.hidden = true; form.classList.remove('is-sent'); });
 })();
-// News: filter articles by audience
+// News: filter articles by audience (the filter buttons on the Insights page)
 (function () {
   var bar = document.querySelector('.news-filter'); if (!bar) return;
   bar.addEventListener('click', function (e) {
